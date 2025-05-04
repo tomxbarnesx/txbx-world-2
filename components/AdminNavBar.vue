@@ -8,7 +8,10 @@ const logout = async () => {
 </script>
 
 <template>
-  <nav class="flex justify-end p-2">
+  <nav class="flex justify-between p-2">
+    <NuxtLink to="/admin">
+      <HexLogo />
+    </NuxtLink>
     <Button @click="logout">Logout</Button>
   </nav>
 </template>

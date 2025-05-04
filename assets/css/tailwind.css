@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* body {
+  @apply bg-neutral-950 text-neutral-50;
+} */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

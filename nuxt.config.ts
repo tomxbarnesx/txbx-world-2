@@ -13,6 +13,7 @@ export default defineNuxtConfig({
     "@nuxt/icon",
     "@nuxt/image",
     "@nuxt/fonts",
+    "@nuxtjs/supabase",
     "shadcn-nuxt",
   ],
   shadcn: {
@@ -25,5 +26,14 @@ export default defineNuxtConfig({
      * @default "./components/ui"
      */
     componentDir: "./components/ui",
+  },
+  supabase: {
+    redirectOptions: {
+      login: "/admin/login",
+      callback: "/confirm",
+      include: ["/admin(/*)?"],
+      exclude: ["/"],
+      saveRedirectToCookie: false,
+    },
   },
 });

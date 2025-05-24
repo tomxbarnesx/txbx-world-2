@@ -1,17 +1,26 @@
 <script setup lang="ts">
+import { useEventBus } from "@vueuse/core";
 import { poemColumns } from "@/utils/tables/poemColumns";
+
 const supabase = useSupabaseClient();
+const refreshTableBus = useEventBus("refresh-table");
+const toast = useToast();
 
 definePageMeta({
   layout: "admin",
 });
 
-const { data: poems } = await useAsyncData("poems", async () =>
+const { data: poems, refresh } = await useAsyncData("poems", async () =>
   supabase.from("poems").select("*").order("id")
 );
 // const { data: media } = await useAsyncData("media", async () =>
 //   supabase.from("media").select("*").order("id")
 // );
+
+refreshTableBus.on(() => {
+  toast.success({ title: "Success", message: "Poem deleted." });
+  refresh();
+});
 </script>
 
 <template>

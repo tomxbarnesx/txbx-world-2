@@ -10,6 +10,8 @@ if (!user.value) {
 <template>
   <main>
     <AdminNavBar />
-    <slot />
+    <div class="container mx-auto">
+      <slot />
+    </div>
   </main>
 </template>

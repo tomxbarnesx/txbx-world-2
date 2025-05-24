@@ -22,6 +22,7 @@ export default defineNuxtConfig({
     "@nuxt/fonts",
     "@nuxtjs/supabase",
     "shadcn-nuxt",
+    "nuxt-toast",
   ],
   shadcn: {
     /**

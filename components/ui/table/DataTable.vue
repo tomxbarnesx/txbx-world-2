@@ -1,11 +1,19 @@
 <script setup lang="ts" generic="TData, TValue">
-import type { ColumnDef } from "@tanstack/vue-table";
-import { FlexRender, getCoreRowModel, useVueTable } from "@tanstack/vue-table";
+import type { ColumnDef, SortingState } from "@tanstack/vue-table";
+import {
+  FlexRender,
+  getCoreRowModel,
+  useVueTable,
+  getSortedRowModel,
+} from "@tanstack/vue-table";
+import { valueUpdater } from "@/utils/tables/sorting";
 
 const props = defineProps<{
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
 }>();
+
+const sorting = ref<SortingState>([]);
 
 const table = useVueTable({
   get data() {
@@ -15,6 +23,13 @@ const table = useVueTable({
     return props.columns;
   },
   getCoreRowModel: getCoreRowModel(),
+  getSortedRowModel: getSortedRowModel(),
+  onSortingChange: (updaterOrValue) => valueUpdater(updaterOrValue, sorting),
+  state: {
+    get sorting() {
+      return sorting.value;
+    },
+  },
 });
 </script>
 

@@ -3,6 +3,8 @@ import { Icon } from "#components";
 import type { ColumnDef, Row } from "@tanstack/vue-table";
 import type { Tables } from "@/types/database.types";
 import { useEventBus } from "@vueuse/core";
+import { Button } from "@/components/ui/button";
+import { ArrowUpDown } from "lucide-vue-next";
 
 const refreshTableBus = useEventBus("refresh-table");
 
@@ -14,20 +16,35 @@ const navigateToPoemEdit = (row: Row<Tables<"poems">>) => {
 export const poemColumns: ColumnDef<Tables<"poems">>[] = [
   {
     accessorKey: "title",
-    header: () => h("div", {}, "Title"),
-    cell: ({ row }) => {
+    header: ({ column }) => {
       return h(
-        "div",
+        Button,
         {
-          onClick: () => navigateToPoemEdit(row),
+          variant: "ghost",
+          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
         },
-        row.getValue("title")
+        () => ["Title", h(ArrowUpDown, { class: "ml-2 h-4 w-4" })]
       );
     },
+    cell: ({ row }) =>
+      h(
+        "div",
+        { onClick: () => navigateToPoemEdit(row) },
+        row.getValue("title")
+      ),
   },
   {
     accessorKey: "description",
-    header: () => h("div", {}, "Description"),
+    header: ({ column }) => {
+      return h(
+        Button,
+        {
+          variant: "ghost",
+          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+        },
+        () => ["Description", h(ArrowUpDown, { class: "ml-2 h-4 w-4" })]
+      );
+    },
     cell: ({ row }) => {
       return h(
         "div",
@@ -38,7 +55,16 @@ export const poemColumns: ColumnDef<Tables<"poems">>[] = [
   },
   {
     accessorKey: "slug",
-    header: () => h("div", {}, "Slug"),
+    header: ({ column }) => {
+      return h(
+        Button,
+        {
+          variant: "ghost",
+          onClick: () => column.toggleSorting(column.getIsSorted() === "asc"),
+        },
+        () => ["Slug", h(ArrowUpDown, { class: "ml-2 h-4 w-4" })]
+      );
+    },
     cell: ({ row }) => {
       return h(
         "div",

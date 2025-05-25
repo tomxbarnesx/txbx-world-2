@@ -9,9 +9,18 @@ const logout = async () => {
 
 <template>
   <nav class="flex justify-between p-2">
-    <NuxtLink to="/admin">
-      <HexLogo />
-    </NuxtLink>
-    <Button @click="logout">Logout</Button>
+    <div class="flex gap-2">
+      <NuxtLink to="/">
+        <HexLogo />
+      </NuxtLink>
+      <Button variant="link" @click="navigateTo('/admin')">
+        <Icon
+          name="material-symbols:castle-outline"
+          size="1.75rem"
+          class="block!"
+        />
+      </Button>
+    </div>
+    <Button variant="link" @click="logout">Logout</Button>
   </nav>
 </template>

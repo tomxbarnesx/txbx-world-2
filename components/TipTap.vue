@@ -28,9 +28,15 @@ const editor = useEditor({
 
 watchEffect(() => {
   if (props.modelValue !== editor?.value?.getHTML()) {
-    editor?.value?.commands.setContent(props.modelValue, false);
+    editor.value?.commands.setContent(props.modelValue, false);
   }
 });
+
+// onMounted(() => {
+//   console.log(editor.value?.getHTML());
+//   console.log(editor.value?.getJSON());
+//   console.log(editor.value?.getText());
+// });
 
 onBeforeUnmount(() => {
   editor?.value?.destroy();

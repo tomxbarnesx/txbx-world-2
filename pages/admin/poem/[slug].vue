@@ -2,7 +2,7 @@
 import PoemForm from "@/components/forms/PoemForm.vue";
 
 definePageMeta({
-  layout: "admin-hydra",
+  layout: "admin",
 });
 
 const route = useRoute();
@@ -62,7 +62,7 @@ async function updatePoem() {
       />
     </div>
     <ClientOnly>
-      <HydraCanvas />
+      <HydraCanvas :content="content" />
     </ClientOnly>
   </div>
 </template>

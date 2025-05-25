@@ -38,5 +38,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <EditorContent :editor="editor" />
+  <div class="min-h-16 mb-2">
+    <EditorContent :editor="editor" />
+  </div>
 </template>

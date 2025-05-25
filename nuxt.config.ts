@@ -44,4 +44,7 @@ export default defineNuxtConfig({
       saveRedirectToCookie: false,
     },
   },
+  experimental: {
+    clientNodeCompat: true,
+  },
 });

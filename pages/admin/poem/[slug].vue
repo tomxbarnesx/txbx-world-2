@@ -59,5 +59,8 @@ async function updatePoem() {
       :loading="loading"
       @submit="updatePoem"
     />
+    <ClientOnly>
+      <HydraCanvas />
+    </ClientOnly>
   </div>
 </template>

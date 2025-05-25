@@ -39,12 +39,12 @@ async function createPoem() {
 
 <template>
   <div>
-    <h1>New Poem</h1>
     <PoemForm
       v-model:title="title"
       v-model:slug="slug"
       v-model:description="description"
       v-model:content="content"
+      header="New Poem"
       :loading="loading"
       @submit="createPoem"
     />

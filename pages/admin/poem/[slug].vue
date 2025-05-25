@@ -2,7 +2,7 @@
 import PoemForm from "@/components/forms/PoemForm.vue";
 
 definePageMeta({
-  layout: "admin",
+  layout: "admin-hydra",
 });
 
 const route = useRoute();
@@ -50,15 +50,17 @@ async function updatePoem() {
 
 <template>
   <div>
-    <h1>Edit Poem</h1>
-    <PoemForm
-      v-model:title="title"
-      v-model:slug="slug"
-      v-model:description="description"
-      v-model:content="content"
-      :loading="loading"
-      @submit="updatePoem"
-    />
+    <div>
+      <PoemForm
+        v-model:title="title"
+        v-model:slug="slug"
+        v-model:description="description"
+        v-model:content="content"
+        :loading="loading"
+        header="Edit Poem"
+        @submit="updatePoem"
+      />
+    </div>
     <ClientOnly>
       <HydraCanvas />
     </ClientOnly>

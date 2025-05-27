@@ -32,6 +32,7 @@ import { CDN_URL } from "@/utils/constants";
           landscape.
         </p> -->
         <p>Please, enjoy and explore.</p>
+        <Icon size="3rem" name="pixelarticons:eye" />
         <p>
           I try to let every piece speak for itself, where possible. But in many
           places, you'll find this [eye] icon, which provide a little more

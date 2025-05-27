@@ -1,10 +1,18 @@
+<script setup lang="ts">
+interface Props {
+  dark?: boolean;
+}
+
+defineProps<Props>();
+</script>
+
 <template>
   <svg
     width="850"
     height="931"
     viewBox="0 0 850 931"
     fill="none"
-    class="w-20 h-20 invert"
+    :class="['w-20', 'h-20', { invert: !dark }]"
     xmlns="http://www.w3.org/2000/svg"
   >
     <path

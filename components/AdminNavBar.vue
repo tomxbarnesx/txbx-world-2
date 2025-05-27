@@ -1,6 +1,12 @@
 <script setup lang="ts">
 const supabase = useSupabaseClient();
 
+interface Props {
+  disableLogin?: boolean;
+}
+
+defineProps<Props>();
+
 const logout = async () => {
   await supabase.auth.signOut();
   navigateTo("/admin/login");

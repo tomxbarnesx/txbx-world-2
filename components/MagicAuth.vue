@@ -26,16 +26,14 @@ const handleLogin = async () => {
 </script>
 
 <template>
-  <form class="flex justify-center" @submit.prevent="handleLogin">
-    <div>
-      <p>Sign in via magic link</p>
+  <form
+    class="flex justify-center items-center h-screen"
+    @submit.prevent="handleLogin"
+  >
+    <div class="flex flex-col gap-2 items-center">
+      <h1>Sign In</h1>
       <div>
-        <Input
-          v-model="email"
-          class="input"
-          type="email"
-          placeholder="Your email"
-        />
+        <Input v-model="email" class="input" type="email" placeholder="Email" />
       </div>
       <div>
         <Button

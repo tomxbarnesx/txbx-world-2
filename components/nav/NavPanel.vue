@@ -2,7 +2,7 @@
   <div ref="navRef">
     <div
       :class="[
-        'menu-overlay fixed top-0 bottom-0 bg-black z-20 transition-all duration-[350ms] ease-in-out',
+        'menu-overlay fixed top-0 bottom-0 bg-[#be0b0bde] z-20 transition-all duration-[350ms] ease-in-out',
         'overflow-auto w-full',
         open
           ? 'right-0 opacity-100 visible pointer-events-auto'
@@ -10,33 +10,12 @@
       ]"
     >
       <ul
-        class="relative top-2.5 text-white hidden mt-5 font-thin text-xl uppercase text-center flex-col justify-between min-h-[90vh] px-16 py-8 pt-8 pb-16"
+        class="relative top-2.5 text-white font-extralight hidden mt-5 text-5xl flex-col justify-between min-h-[90vh] px-16 py-8 pt-8 pb-16"
         :style="{ display: open ? 'flex' : 'none' }"
       >
         <div>
-          <NuxtLink class="no-underline" to="/" @click="toggleMenu">
-            <li class="menu-item">Home</li>
-          </NuxtLink>
-          <NuxtLink class="no-underline" to="/undercovered" @click="toggleMenu">
-            <li class="menu-item">Undercovered</li>
-          </NuxtLink>
-          <NuxtLink class="no-underline" to="/flashpoint" @click="toggleMenu">
-            <li class="menu-item">Flashpoint</li>
-          </NuxtLink>
-          <NuxtLink class="no-underline" to="/features" @click="toggleMenu">
-            <li class="menu-item">Features</li>
-          </NuxtLink>
-          <NuxtLink class="no-underline" to="/projects" @click="toggleMenu">
-            <li class="menu-item">Projects</li>
-          </NuxtLink>
-          <NuxtLink class="no-underline" to="/sign-up" @click="toggleMenu">
-            <li class="menu-item">Sign up</li>
-          </NuxtLink>
-          <NuxtLink class="no-underline" to="/about" @click="toggleMenu">
-            <li class="menu-item">About</li>
-          </NuxtLink>
-          <NuxtLink class="no-underline" to="/contact" @click="toggleMenu">
-            <li class="menu-item">Contact Us</li>
+          <NuxtLink class="no-underline" to="/poems" @click="toggleMenu">
+            <li>Poems</li>
           </NuxtLink>
         </div>
       </ul>
@@ -104,22 +83,6 @@ watch(open, (newValue) => {
 </script>
 
 <style scoped>
-/* Menu item styles */
-.menu-item {
-  text-decoration: none !important;
-  padding-bottom: 10px;
-  padding-top: 12px;
-  border-bottom: 1px solid white;
-  list-style: none;
-  color: #ffffff; /* text-white */
-  transition: all 150ms ease;
-}
-
-.menu-item:hover {
-  color: #dc2626; /* text-red-600 */
-  padding-right: 3px;
-}
-
 /* Responsive menu overlay */
 @media (min-width: 768px) {
   /* Make overlay smaller on desktop */

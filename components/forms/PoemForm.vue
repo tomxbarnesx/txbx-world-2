@@ -26,18 +26,14 @@ watch(title, (title) => {
   <div class="max-w-2xl p-8 -m-8 bg-black">
     <h1>{{ header }}</h1>
     <form class="mt-4" @submit.prevent="emit('submit')">
-      <div>
-        <label for="title">Title</label>
-        <Input id="title" v-model="title" name="title" />
-      </div>
-      <div>
-        <label for="slug">Slug</label>
-        <Input id="slug" v-model="slug" name="slug" />
-      </div>
-      <div>
-        <label for="description">Description</label>
-        <Textarea id="description" v-model="description" name="description" />
-      </div>
+      <Input id="title" v-model="title" name="title" label="Title" />
+      <Input id="slug" v-model="slug" name="slug" label="Slug" />
+      <Textarea
+        id="description"
+        v-model="description"
+        name="description"
+        label="Description"
+      />
       <div>
         <label for="content">Content</label>
         <TipTap v-model="content" />

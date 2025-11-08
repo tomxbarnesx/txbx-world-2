@@ -1,5 +1,5 @@
 <template>
-  <div ref="navRef">
+  <div ref="navRef" class="block w-[68px] h-[48px]">
     <div
       :class="[
         'menu-overlay fixed top-0 bottom-0 bg-[#be0b0bde] z-20 transition-all duration-[350ms] ease-in-out',
@@ -23,7 +23,7 @@
     <div
       id="hamby"
       :class="[
-        'absolute top-2 right-0 w-[70px] h-15 z-20 overflow-hidden cursor-pointer pointer-events-auto',
+        'absolute top-1 right-0 w-[70px] h-16 z-20 overflow-hidden cursor-pointer pointer-events-auto',
         { fixed: open },
       ]"
       @click="toggleMenu"
@@ -36,7 +36,7 @@
       ></div>
       <div
         :class="[
-          'absolute w-10 h-1 bg-black transition-all duration-[350ms] ease-in-out',
+          'relative w-10 h-1 bg-black transition-all duration-[350ms] ease-in-out',
           open ? 'top-[30px] rotate-[-225deg] bg-white h-[2px]' : 'top-[35px]',
         ]"
       ></div>
@@ -70,15 +70,6 @@ onMounted(() => {
 
 onUnmounted(() => {
   document.removeEventListener("mousedown", handleClickOutside);
-});
-
-// Watch for open state changes to manage event listeners
-watch(open, (newValue) => {
-  if (newValue) {
-    document.addEventListener("mousedown", handleClickOutside);
-  } else {
-    document.removeEventListener("mousedown", handleClickOutside);
-  }
 });
 </script>
 

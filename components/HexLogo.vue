@@ -12,7 +12,7 @@ defineProps<Props>();
     height="931"
     viewBox="0 0 850 931"
     fill="none"
-    :class="['w-20', 'h-20', { invert: !dark }]"
+    :class="['svg-overlay', 'w-20', 'h-20', { invert: !dark }]"
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
@@ -76,3 +76,9 @@ defineProps<Props>();
     <path d="M442 50C444 51 444 51 444 51L442 50Z" fill="#676767" />
   </svg>
 </template>
+
+<style scoped>
+.svg-overlay {
+  mix-blend-mode: difference;
+}
+</style>

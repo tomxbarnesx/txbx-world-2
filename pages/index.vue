@@ -11,9 +11,9 @@ import { CDN_URL } from "@/utils/constants";
     />
     <div class="flex flex-col md:flex-row">
       <div>
-        <HexMaze class="w-[100vw] md:w-[50vw] hidden md:block" />
+        <HexMaze class="w-screen md:w-[50vw] hidden md:block" />
         <div
-          class="p-4 bg-white flex items-centerf ixed top-0 md:relative"
+          class="p-4 bg-white flex items-center fixed top-0 md:relative"
           style="mix-blend-mode: difference"
         >
           <!-- <HexLogo class="md:mr-4" /> -->
@@ -25,7 +25,7 @@ import { CDN_URL } from "@/utils/constants";
           </h1>
           <!-- <HexLogo class="md:ml-8 md:block hidden" /> -->
         </div>
-        <HexMaze class="w-[100vw] md:w-[50vw] hidden md:block" />
+        <HexMaze class="w-screen md:w-[50vw] hidden md:block" />
       </div>
       <div
         class="bg-white pl-8 pt-16 -right-8 h-screen w-screen md:w-[50vw] md:fixed md:top-0"

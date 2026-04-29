@@ -325,14 +325,14 @@ onBeforeUnmount(() => {
     <!-- Same frame as #slant so Gaussian wash can bleed past edges (slant scroll clips overflow). -->
     <div
       id="slant-blur"
-      class="fixed -z-2 inset-y-0 left-0 pt-8 h-[200dvh] w-[300px] top-[92vh] pointer-events-none -rotate-90 origin-top-left overflow-visible"
+      class="fixed -z-2 inset-y-0 left-0 pt-8 h-[200dvh] w-[300px] top-[93vh] pointer-events-none -rotate-90 origin-top-left overflow-visible"
       aria-hidden="true"
     />
 
     <div
       ref="slantRef"
       id="slant"
-      class="fixed -z-1 inset-y-0 left-0 pt-8 flex h-[200dvh] w-[300px] top-[95vh] pointer-events-none overflow-auto px-8 flex-col flex-nowrap -rotate-90 origin-top-left items-start gap-10 text-xl leading-loose tracking-loose font-mono text-white text-justify"
+      class="fixed -z-1 inset-y-0 left-0 pt-8 flex h-[200dvh] w-[300px] top-[93vh] pointer-events-none overflow-auto px-8 flex-col flex-nowrap -rotate-90 origin-top-left items-start gap-10 text-xl leading-loose tracking-loose font-mono text-white text-justify"
     >
       <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam quis

@@ -11,18 +11,18 @@ import { CDN_URL } from "@/utils/constants";
         />
         <div class="flex flex-col h-screen md:flex-row md:justify-between">
             <div
-                class="top-0 right-0 pr-1 md:pt-4 md:w-[46vw] md:bg-white"
+                class="top-0 right-0 pr-1 md:pt-4 md:w-[46vw] bg-white"
                 style="mix-blend-mode: difference"
             >
                 <h1
-                    class="fixed right-2 max-w-lg md:static font-bold text-5xl md:text-8xl md:pr-8 text-right ml-auto"
-                    style="mix-blend-mode: difference; color: white"
+                    class="fixed right-2 max-w-lg text-right ml-auto md:static font-bold text-5xl hidden md:block md:text-8xl md:pr-8"
+                    style="mix-blend-mode: difference"
                 >
                     Tom Barnes
                 </h1>
             </div>
             <div
-                class="md:bg-white md:pt-4 w-screen pl-4 pt-20 md:pl-8 md:w-[46vw] md:top-0"
+                class="bg-white w-screen overflow-hidden pl-4 pt-26 h-[50vh] md:h-screen md:pl-8 md:pt-4 md:w-[46vw] md:top-0 z-50"
                 style="mix-blend-mode: difference"
             >
                 <NavLinkLens label="Poems" href="/poems" />

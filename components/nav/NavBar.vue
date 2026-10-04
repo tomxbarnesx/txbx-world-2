@@ -4,6 +4,8 @@ interface Props {
 }
 
 defineProps<Props>();
+
+const { reroll } = usePanelColor();
 </script>
 
 <template>
@@ -12,16 +14,34 @@ defineProps<Props>();
     >
         <div class="flex gap-2 items-center z-50 pointer-events-auto">
             <NuxtLink to="/">
-                <HexLogo :dark="!darkLogo" />
+                <HexLogo :dark="darkLogo" />
             </NuxtLink>
             <h1
-                class="font-bold text-5xl md:hidden"
+                class="text-black font-bold text-5xl md:hidden"
                 style="mix-blend-mode: difference"
             >
                 Tom Barnes
             </h1>
         </div>
-        <div class="flex gap-2 items-center pointer-events-auto">
+        <div class="flex gap-2 items-center pointer-events-auto z-50">
+            <button
+                type="button"
+                aria-label="Re-roll panel color"
+                class="group cursor-pointer text-black"
+                style="mix-blend-mode: difference"
+                @click="reroll"
+            >
+                <Icon
+                    name="ri:dice-line"
+                    size="2rem"
+                    class="group-hover:hidden"
+                />
+                <Icon
+                    name="ri:dice-fill"
+                    size="2rem"
+                    class="hidden group-hover:inline-block"
+                />
+            </button>
             <!-- <EyeIcon /> -->
             <!-- <HexLogo :dark="!darkLogo" /> -->
             <!-- <NavPanel /> -->

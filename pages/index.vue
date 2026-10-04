@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { CDN_URL } from "@/utils/constants";
+
+const { panelColor: panelBg } = usePanelColor();
 </script>
 
 <template>
@@ -11,8 +13,11 @@ import { CDN_URL } from "@/utils/constants";
         />
         <div class="flex flex-col h-screen md:flex-row md:justify-between">
             <div
-                class="top-0 right-0 pr-1 md:pt-4 md:w-[46vw] bg-white"
-                style="mix-blend-mode: difference"
+                class="top-0 right-0 pr-1 md:pt-4 md:w-[46vw] pointer-events-none"
+                :style="{
+                    mixBlendMode: 'difference',
+                    backgroundColor: panelBg,
+                }"
             >
                 <h1
                     class="fixed right-2 max-w-lg text-right ml-auto md:static font-bold text-5xl hidden md:block md:text-8xl md:pr-8"
@@ -22,8 +27,11 @@ import { CDN_URL } from "@/utils/constants";
                 </h1>
             </div>
             <div
-                class="bg-white w-screen overflow-hidden pl-4 pt-26 h-[50vh] md:h-screen md:pl-8 md:pt-4 md:w-[46vw] md:top-0 z-50"
-                style="mix-blend-mode: difference"
+                class="w-screen overflow-hidden pl-4 pt-26 h-[50vh] md:h-screen md:pl-8 md:pt-4 md:w-[46vw] md:top-0 pointer-events-none"
+                :style="{
+                    mixBlendMode: 'difference',
+                    backgroundColor: panelBg,
+                }"
             >
                 <NavLinkLens label="Poems" href="/poems" />
                 <NavLinkLens label="Projects" href="/projects" />

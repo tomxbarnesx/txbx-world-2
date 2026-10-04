@@ -8,9 +8,9 @@ defineProps<Props>();
 </script>
 
 <template>
-    <NuxtLink :to="href" class="block text-inherit no-underline">
+    <NuxtLink :to="href" class="block w-fit text-inherit no-underline pointer-events-auto">
         <h2
-            class="text-4xl md:text-8xl font-bold w-full hover:invert"
+            class="text-4xl md:text-8xl font-bold hover:invert"
             style="mix-blend-mode: difference; color: red"
         >
             {{ label }}

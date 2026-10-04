@@ -28,7 +28,7 @@ const editor = useEditor({
 
 watchEffect(() => {
   if (props.modelValue !== editor?.value?.getHTML()) {
-    editor.value?.commands.setContent(props.modelValue, false);
+    editor.value?.commands.setContent(props.modelValue, { emitUpdate: false });
   }
 });
 

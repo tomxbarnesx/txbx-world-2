@@ -40,6 +40,9 @@ export default defineNuxtConfig({
   experimental: {
     clientNodeCompat: true,
   },
+  icon: {
+    cssLayer: "base",
+  },
   image: {
     domains: [process.env.CLOUDFRONT_CDN!],
   },

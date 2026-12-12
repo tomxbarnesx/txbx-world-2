@@ -13,7 +13,7 @@ const { panelColor: panelBg } = usePanelColor();
         />
         <div class="flex flex-col h-screen md:flex-row md:justify-between">
             <div
-                class="top-0 right-0 pr-1 md:pt-4 md:w-[46vw] pointer-events-none"
+                class="top-0 right-0 pr-1 md:pt-4 md:w-[46vw] pointer-events-none transition-colors duration-700 ease-out"
                 :style="{
                     mixBlendMode: 'difference',
                     backgroundColor: panelBg,
@@ -27,7 +27,7 @@ const { panelColor: panelBg } = usePanelColor();
                 </h1>
             </div>
             <div
-                class="w-screen overflow-hidden pl-4 pt-26 h-[50vh] md:h-screen md:pl-8 md:pt-4 md:w-[46vw] md:top-0 pointer-events-none"
+                class="w-screen overflow-hidden pl-4 pt-26 h-[50vh] md:h-screen md:pl-8 md:pt-4 md:w-[46vw] md:top-0 pointer-events-none transition-colors duration-700 ease-out"
                 :style="{
                     mixBlendMode: 'difference',
                     backgroundColor: panelBg,

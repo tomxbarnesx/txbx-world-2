@@ -13,7 +13,7 @@ const pick = (exclude?: string) => {
 };
 
 export const usePanelColor = () => {
-  const panelColor = useState("panelColor", () => pick());
+  const panelColor = useState("panelColor", () => PANEL_COLORS[0]);
   const reroll = () => {
     panelColor.value = pick(panelColor.value);
   };

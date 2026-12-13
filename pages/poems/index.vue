@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const supabase = useSupabaseClient();
+useState("poemContent").value = "";
+useState("panelTitle").value = "Poems";
 
 const { data: poems } = await useAsyncData("poems", async () => {
     const { data } = await supabase

@@ -1,20 +1,60 @@
 <script setup lang="ts">
-import { useElementSize } from "@vueuse/core";
+import { useElementSize, useWindowSize } from "@vueuse/core";
 
 const inner = useTemplateRef("inner");
 const { height } = useElementSize(inner, undefined, { box: "border-box" });
+const title = useState("panelTitle", () => "");
+const minimized = useState("panelMinimized", () => false);
+
+// Slide down so the panel's top sits one bar-height above the viewport bottom.
+const panel = useTemplateRef("panel");
+const { height: winHeight } = useWindowSize();
+const offset = computed(() =>
+    minimized.value && panel.value
+        ? winHeight.value - panel.value.offsetTop - height.value
+        : 0,
+);
 </script>
 
 <template>
     <div
-        class="glass-edge relative max-w-2xl overflow-hidden rounded-sm bg-black/85 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),inset_0_0_20px_rgba(255,255,255,0.06),0_25px_50px_-12px_rgba(0,0,0,0.25)] text-white transition-[height] duration-300 ease-out"
-        :style="height ? { height: `${height}px` } : undefined"
+        ref="panel"
+        :class="minimized && 'rounded-b-none'"
+        class="glass-edge relative max-w-2xl overflow-hidden rounded-sm bg-black/85 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),inset_0_0_20px_rgba(255,255,255,0.06),0_25px_50px_-12px_rgba(0,0,0,0.25)] text-white transition-[height,transform] duration-300 ease-out"
+        :style="
+            height
+                ? {
+                      height: `${height}px`,
+                      transform: `translateY(${offset}px)`,
+                  }
+                : undefined
+        "
     >
+        <button
+            :aria-label="minimized ? 'Expand poem' : 'Minimize poem'"
+            class="absolute right-4 z-10 hover:text-red-500"
+            :class="minimized ? 'top-1/2 -translate-y-1/2' : 'top-3'"
+            @click="minimized = !minimized"
+        >
+            <Icon
+                :name="
+                    minimized
+                        ? 'dinkie-icons:arrows-maximize'
+                        : 'dinkie-icons:arrows-minimize'
+                "
+                size="42"
+            />
+        </button>
         <div
             ref="inner"
-            class="glass-scroll p-8 pt-14 md:px-14 pb-18 max-h-[calc(100dvh-10rem)] md:max-h-[calc(100dvh-8rem)] overflow-y-auto"
+            :class="
+                minimized
+                    ? 'py-4 pl-6 pr-16 pb-[max(1rem,env(safe-area-inset-bottom))]'
+                    : 'glass-scroll p-8 pt-14 md:px-14 pb-18 max-h-[calc(100dvh-10rem)] md:max-h-[calc(100dvh-8rem)] overflow-y-auto'
+            "
         >
-            <slot />
+            <p v-if="minimized" class="truncate text-2xl">{{ title }}</p>
+            <div v-show="!minimized"><slot /></div>
         </div>
     </div>
 </template>

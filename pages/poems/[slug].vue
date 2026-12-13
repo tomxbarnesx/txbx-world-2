@@ -18,6 +18,9 @@ const { data: poem } = await useAsyncData(
 if (!poem.value) {
     throw createError({ statusCode: 404, statusMessage: "Poem not found" });
 }
+
+useState("poemContent").value = poem.value.content ?? "";
+useState("panelTitle").value = poem.value.title;
 </script>
 
 <template>

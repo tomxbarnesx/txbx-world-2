@@ -1,10 +1,14 @@
+<script setup lang="ts">
+const poemContent = useState("poemContent", () => "");
+</script>
+
 <template>
     <div class="container mx-auto px-3 md:px-4 pt-32 pb-4 md:pt-24 md:pb-8">
         <PoemContainer>
             <NuxtPage :transition="{ name: 'poem-fade', mode: 'out-in' }" />
         </PoemContainer>
         <ClientOnly>
-            <HydraCanvas />
+            <HydraCanvas :content="poemContent" />
         </ClientOnly>
     </div>
 </template>

@@ -8,7 +8,7 @@
         <Icon
           size="48"
           class="text-white"
-          name="material-symbols:eye-tracking-outline"
+          name="dinkie-icons:eye"
         />
       </div>
       <h1>Hello.</h1>

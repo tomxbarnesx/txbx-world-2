@@ -20,7 +20,7 @@ const logout = async () => {
         <HexLogo />
       </NuxtLink>
       <Button variant="link" @click="navigateTo('/admin')">
-        <Icon name="material-symbols:houseboat" size="1.75rem" class="block" />
+        <Icon name="dinkie-icons:milk-package" size="1.75rem" class="block" />
       </Button>
     </div>
     <Button variant="link" @click="logout">Logout</Button>

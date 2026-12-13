@@ -32,12 +32,12 @@ const { reroll } = usePanelColor();
                 @click="reroll"
             >
                 <Icon
-                    name="ri:dice-line"
+                    name="dinkie-icons:die-face5"
                     size="2rem"
                     class="group-hover:hidden"
                 />
                 <Icon
-                    name="ri:dice-fill"
+                    name="dinkie-icons:die-face5-filled"
                     size="2rem"
                     class="hidden group-hover:inline-block"
                 />

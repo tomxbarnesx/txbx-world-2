@@ -13,12 +13,14 @@ const { data: poems } = await useAsyncData("poems", async () => {
 
 <template>
     <div>
-        <h1 class="text-6xl mb-6 mt-4">Poems</h1>
+        <h1 class="text-6xl mb-10 mt-4">Poems</h1>
         <ul class="mt-4 text-2xl">
             <li v-for="poem in poems" :key="poem.slug">
-                <NuxtLink :to="`/poems/${poem.slug}`">{{
-                    poem.title
-                }}</NuxtLink>
+                <NuxtLink
+                    :to="`/poems/${poem.slug}`"
+                    class="hover:text-red-500"
+                    >{{ poem.title }}</NuxtLink
+                >
             </li>
         </ul>
     </div>

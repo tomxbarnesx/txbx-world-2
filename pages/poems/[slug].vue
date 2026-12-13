@@ -22,10 +22,10 @@ if (!poem.value) {
 
 <template>
     <div>
-        <NuxtLink to="/poems" class="absolute top-3 left-4">
+        <NuxtLink to="/poems" class="absolute top-3 left-4 hover:text-red-500">
             <Icon name="dinkie-icons:left-hook-arrow" size="42" />
         </NuxtLink>
-        <h1 class="mb-6 mt-4 text-6xl">{{ poem?.title }}</h1>
+        <h1 class="mb-10 mt-4 text-6xl">{{ poem?.title }}</h1>
         <div class="mt-4 text-2xl" v-html="poem?.content" />
     </div>
 </template>

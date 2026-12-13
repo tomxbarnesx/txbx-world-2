@@ -27,20 +27,10 @@ const { reroll } = usePanelColor();
             <button
                 type="button"
                 aria-label="Re-roll panel color"
-                class="group cursor-pointer text-black"
-                style="mix-blend-mode: difference"
+                class="cursor-pointer text-black mix-blend-difference hover:text-red-500 hover:mix-blend-normal"
                 @click="reroll"
             >
-                <Icon
-                    name="dinkie-icons:die-face5"
-                    size="2rem"
-                    class="group-hover:hidden"
-                />
-                <Icon
-                    name="dinkie-icons:die-face5-filled"
-                    size="2rem"
-                    class="hidden group-hover:inline-block"
-                />
+                <Icon name="dinkie-icons:game-die" size="2rem" />
             </button>
             <!-- <EyeIcon /> -->
             <!-- <HexLogo :dark="!darkLogo" /> -->

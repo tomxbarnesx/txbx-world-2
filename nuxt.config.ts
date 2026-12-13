@@ -24,6 +24,9 @@ export default defineNuxtConfig({
     "shadcn-nuxt",
     "nuxt-toast",
   ],
+  fonts: {
+    families: [{ name: "Azeret Mono", provider: "bunny", global: true }],
+  },
   shadcn: {
     prefix: "",
     componentDir: "./components/ui",

@@ -8,8 +8,8 @@ defineProps<Props>();
 
 <template>
     <svg
-        width="850"
-        height="931"
+        width="80"
+        height="80"
         viewBox="0 0 850 931"
         fill="none"
         :class="['svg-overlay', 'w-20', 'h-20', { invert: !dark }]"

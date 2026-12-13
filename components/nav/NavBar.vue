@@ -6,6 +6,8 @@ interface Props {
 defineProps<Props>();
 
 const { reroll } = usePanelColor();
+const route = useRoute();
+const isIndex = computed(() => route.path === "/");
 </script>
 
 <template>
@@ -17,13 +19,17 @@ const { reroll } = usePanelColor();
                 <HexLogo :dark="darkLogo" />
             </NuxtLink>
             <h1
+                v-if="isIndex"
                 class="text-black font-bold text-5xl md:hidden"
                 style="mix-blend-mode: difference"
             >
                 Tom Barnes
             </h1>
         </div>
-        <div class="flex gap-2 items-center pointer-events-auto z-50">
+        <div
+            v-if="isIndex"
+            class="flex gap-2 items-center pointer-events-auto z-50"
+        >
             <button
                 type="button"
                 aria-label="Re-roll panel color"

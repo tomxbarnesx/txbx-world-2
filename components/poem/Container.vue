@@ -12,7 +12,7 @@ const { height } = useElementSize(inner, undefined, { box: "border-box" });
     >
         <div
             ref="inner"
-            class="p-14 pb-18 max-h-[calc(100dvh-8rem)] overflow-y-auto"
+            class="glass-scroll p-8 pt-14 md:px-14 pb-18 max-h-[calc(100dvh-10rem)] md:max-h-[calc(100dvh-8rem)] overflow-y-auto"
         >
             <slot />
         </div>
@@ -37,5 +37,29 @@ const { height } = useElementSize(inner, undefined, { box: "border-box" });
         linear-gradient(#000 0 0);
     mask-composite: exclude;
     pointer-events: none;
+}
+
+.glass-scroll::-webkit-scrollbar {
+    width: 14px;
+}
+.glass-scroll::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 6px 0;
+}
+.glass-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    /* transparent right border = 6px gap (matches track margin); outline drawn via inset shadow */
+    border-right: 6px solid transparent;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    /* right radii +6px so the inner (visible) corners stay 4px */
+    border-radius: 4px 10px 10px 4px / 4px;
+}
+
+/* Firefox: no gradients/borders, just a thin tinted bar */
+@supports not selector(::-webkit-scrollbar) {
+    .glass-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    }
 }
 </style>
